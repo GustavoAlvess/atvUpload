@@ -12,7 +12,7 @@ async function main() {
     console.log('🌱 Resetando tabela aluno...');
 
     // Remove todos os registros
-    // await prisma.exemplo.deleteMany();
+    // await prisma.aluno.deleteMany();
 
     console.log('📦 Inserindo novos registros...');
 

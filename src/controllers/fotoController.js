@@ -1,8 +1,8 @@
-import fs from 'fs/promisses';
+import fs from 'fs/promises';
 import AlunoModel from '../models/AlunoModel.js'
 import { processarFoto, removerFoto } from '../utils/fotoHelper.js'
 
-export const buscarPorId = async (req, res) => {
+export const verFoto = async (req, res) => {
     try {
         const { id } = req.params;
 
@@ -37,10 +37,10 @@ export const uploadFoto = async (req, res) => {
         if (isNaN(id)) return res.status(400).json({ error: 'O id enviado não é um número valido' });
 
 
-        const aluno = new AlunoModel.buscarPorId(parseInt(id));
+        const aluno = await AlunoModel.buscarPorId(parseInt(id));
         if (!aluno) {
             removerFoto(req.file.path);
-            return res.status(404).json({ error: 'Registronão encontrado'})
+            return res.status(404).json({ error: 'Registro não encontrado'})
         }
         if (aluno.foto) {
             await fs.unlink(aluno.foto).cath(() => { });

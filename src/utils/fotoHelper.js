@@ -29,7 +29,7 @@ export async function processarFoto(filePath) {
 
     // redmencionando a foto e acertando a qualidade
 
-    fs.writerFileSync(filePath, processado);
+    fs.writeFileSync(filePath, processado);
     return filePath.replace(/\\/g, '/') // se vier http://localhost:300\\ troque o \\ por '/'
 }
 

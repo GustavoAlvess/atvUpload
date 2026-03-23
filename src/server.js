@@ -14,9 +14,11 @@ app.get('/', (req, res) => {
 });
 
 // Rotas
-app.use('/alunos', alunoRoutes);
-app.use('/alunos', fotoRoutes)
 app.use('/alunos', pdfRoutes)
+
+app.use('/alunos', fotoRoutes)
+
+app.use('/alunos', alunoRoutes);
 app.use('/uploads', express.static('uploads'))
 
 

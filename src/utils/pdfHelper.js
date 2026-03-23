@@ -1,4 +1,4 @@
-import htmlPdf from 'hmtl-pdf-node';
+import htmlPdf from 'html-pdf-node';
 import fs from 'fs';
 
 //pdf de um aluno específico
@@ -10,15 +10,14 @@ export async function gerarPdfAluno(aluno) {
         fotoHtml = `<img src="data:image/jpeg;base64, ${base64}" width="120"/>`;
     }
 
-
     const html = `
 <html>
     <body>
         <h1>Relatório do Aluno</h1>
         <p>Foto: ${fotoHtml}</p>
         <p>Nome: ${aluno.nome}</p>
-        <p>Escola: ${aluno.escola} || '-' </p>
-        <p>Turma: ${aluno.turma}|| '-' </p>
+        <p>Escola: ${aluno.escola || '-'} </p>
+        <p>Turma: ${aluno.turma || '-'} </p>
     </body>
 </html>`;
 
@@ -27,19 +26,19 @@ export async function gerarPdfAluno(aluno) {
 
 // Pdf geral de alunos
 export async function gerarPdfTodos(alunos) {
-    const linhas = alunos.map(
-        (a) => `
+    const linhas = alunos
+        .map(
+            (a) => `
     <tr>
         <td>${a.nome}</td>
-        <td>${a.escola} || '-'</td>
-        <td>${a.turma} || '-' </td>
-        <td>${a.foto} || '-' </td>
+        <td>${a.escola || '-'}</td>
+        <td>${a.turma || '-'} </td>
+        <td>${a.foto || '-'} </td>
     </tr>`,
-    )
-    .join('')
+        )
+        .join('');
 
-
-const html = `
+    const html = `
 <h1 style"text-align:center;">Relatório de alunos</h1>
 
 <table border="1" cellspacing="0" cellspacing="8"
@@ -55,6 +54,5 @@ const html = `
 
 <p>Total: ${alunos.length} alunos</p>`;
 
- return htmlPdf.generatePdf({ content: html }, { format: 'A4' });
-
+    return htmlPdf.generatePdf({ content: html }, { format: 'A4' });
 }
